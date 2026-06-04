@@ -18,6 +18,13 @@ export interface ScanDocumentOptions {
   maxNumDocuments?: number;
 
   /**
+   * Android only: Whether to allow the user to import images from the gallery
+   * in addition to capturing with the camera.
+   * @default: false
+   */
+  galleryImportAllowed?: boolean;
+
+  /**
    * The response comes back in this format on success. It can be the document
    * scan image file paths or base64 images.
    * @default: ResponseType.ImageFilePath
