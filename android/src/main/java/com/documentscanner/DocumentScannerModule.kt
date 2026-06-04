@@ -49,9 +49,16 @@ class DocumentScannerModule(reactContext: ReactApplicationContext) :
     val currentActivity = reactApplicationContext.getCurrentActivity()
     val response: WritableMap = WritableNativeMap()
 
+    val galleryImportAllowed: Boolean = if (options.hasKey("galleryImportAllowed")) {
+      options.getBoolean("galleryImportAllowed")
+    } else {
+      false
+    }
+
     val documentScannerOptionsBuilder = GmsDocumentScannerOptions.Builder()
       .setResultFormats(GmsDocumentScannerOptions.RESULT_FORMAT_JPEG)
       .setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_FULL)
+      .setGalleryImportAllowed(galleryImportAllowed)
 
     if (options.hasKey("maxNumDocuments")) {
       documentScannerOptionsBuilder.setPageLimit(
