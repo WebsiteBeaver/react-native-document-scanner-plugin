@@ -10,6 +10,7 @@ export type {
 
 export {
   ResponseType,
+  ScannerMode,
   ScanDocumentResponseStatus,
 } from './NativeDocumentScanner';
 
