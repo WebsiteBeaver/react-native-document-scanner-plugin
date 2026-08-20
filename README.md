@@ -183,10 +183,29 @@ Opens the camera, and starts the document scan
 | ----------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
 | **`croppedImageQuality`**   | <code>number</code>                                   | The quality of the cropped image from 0 - 100. 100 is the best quality.                                                                                                                                                                                                                                                | <code>: 100</code>                         |
 | **`maxNumDocuments`**   | <code>number</code>                                   | Android only: The maximum number of photos an user can take (not counting photo retakes)                                                                                                                                                                                                                                                  | <code>: undefined</code>                         |
+| **`scannerMode`**       | <code><a href="#scannermode">ScannerMode</a></code>  | Android only: The scanner feature set to enable. `ScannerMode.BASE` provides basic scanning and editing features, `ScannerMode.BASE_WITH_FILTER` adds image filters, and `ScannerMode.FULL` adds ML-enabled image cleaning.                                                                                                                                 | <code>: ScannerMode.FULL</code> |
 | **`responseType`**      | <code><a href="#responsetype">ResponseType</a></code> | The response comes back in this format on success. It can be the document scan image file paths or base64 images.                                                                                                                                                                                                                         | <code>: ResponseType.ImageFilePath</code> |
 
 
 ### Enums
+
+#### ScannerMode
+
+Android-only scanner modes. `ScannerMode.FULL` remains the default for backwards compatibility.
+
+| Member | Value | Description |
+| --- | --- | --- |
+| **`BASE`** | <code>'base'</code> | Basic scanning features such as capture, auto rotation, crop, and page reordering. |
+| **`BASE_WITH_FILTER`** | <code>'base_with_filter'</code> | Basic scanning features plus image filters. |
+| **`FULL`** | <code>'full'</code> | The full feature set, including ML-enabled image cleaning. |
+
+```tsx
+import DocumentScanner, { ScannerMode } from 'react-native-document-scanner-plugin'
+
+const { scannedImages } = await DocumentScanner.scanDocument({
+  scannerMode: ScannerMode.BASE,
+})
+```
 
 
 #### ScanDocumentResponseStatus

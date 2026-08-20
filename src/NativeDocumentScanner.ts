@@ -4,6 +4,25 @@ export interface Spec extends TurboModule {
   scanDocument(options: ScanDocumentOptions): Promise<ScanDocumentResponse>;
 }
 
+export enum ScannerMode {
+  /**
+   * Basic scanning features such as capture, auto rotation, crop, and page
+   * reordering. Android only.
+   */
+  BASE = 'base',
+
+  /**
+   * Basic scanning features plus image filters. Android only.
+   */
+  BASE_WITH_FILTER = 'base_with_filter',
+
+  /**
+   * The full scanner feature set, including ML-enabled image cleaning.
+   * Android only and the default mode.
+   */
+  FULL = 'full',
+}
+
 export interface ScanDocumentOptions {
   /**
    * The quality of the cropped image from 0 - 100. 100 is the best quality.
@@ -16,6 +35,12 @@ export interface ScanDocumentOptions {
    * @default: undefined
    */
   maxNumDocuments?: number;
+
+  /**
+   * Android only: The scanner feature set to enable.
+   * @default: ScannerMode.FULL
+   */
+  scannerMode?: ScannerMode;
 
   /**
    * The response comes back in this format on success. It can be the document

@@ -51,7 +51,7 @@ class DocumentScannerModule(reactContext: ReactApplicationContext) :
 
     val documentScannerOptionsBuilder = GmsDocumentScannerOptions.Builder()
       .setResultFormats(GmsDocumentScannerOptions.RESULT_FORMAT_JPEG)
-      .setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_FULL)
+      .setScannerMode(getScannerMode(options))
 
     if (options.hasKey("maxNumDocuments")) {
       documentScannerOptionsBuilder.setPageLimit(
@@ -130,6 +130,23 @@ class DocumentScannerModule(reactContext: ReactApplicationContext) :
         // document scan error
         promise.reject("document scan error", error.message)
       })
+  }
+
+  private fun getScannerMode(options: ReadableMap): Int {
+    return try {
+      if (!options.hasKey("scannerMode") || options.isNull("scannerMode")) {
+        return GmsDocumentScannerOptions.SCANNER_MODE_FULL
+      }
+
+      when (options.getString("scannerMode")) {
+        "base" -> GmsDocumentScannerOptions.SCANNER_MODE_BASE
+        "base_with_filter" -> GmsDocumentScannerOptions.SCANNER_MODE_BASE_WITH_FILTER
+        "full" -> GmsDocumentScannerOptions.SCANNER_MODE_FULL
+        else -> GmsDocumentScannerOptions.SCANNER_MODE_FULL
+      }
+    } catch (_: RuntimeException) {
+      GmsDocumentScannerOptions.SCANNER_MODE_FULL
+    }
   }
 
   companion object {
